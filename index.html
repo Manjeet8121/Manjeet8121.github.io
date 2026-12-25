@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manjeet Gupta (Manjeet8121)</title>
+<meta name="claude:search" content="A one-page personal portfolio for Manjeet Gupta, known as Manjeet8121. It shows coding skills, a school Arduino project, Minecraft Bedwars ranking, YouTube experience, PC hardware and chess, with an illustrated portrait and a sky-and-leaves look.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f9fd;--card:#fff;--ink:#10261f;--soft:#47605a;--sky:#1579bd;--leaf:#d9e64a;--line:#cfe2ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d22;--card:#142b31;--ink:#eef7f4;--soft:#a9c3bf;--sky:#6cc8f5;--line:#28474e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1d22;--card:#142b31;--ink:#eef7f4;--soft:#a9c3bf;--sky:#6cc8f5;--line:#28474e;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:20px;padding-bottom:20px}
+nav b{margin-right:auto;font-family:Silkscreen,monospace;font-weight:400}
+a{color:var(--sky)}nav a{text-decoration:none;font-weight:600}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:30px;padding-bottom:40px}
+h1{font-size:clamp(3.2rem,10vw,6.8rem);line-height:.92;font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:1.2rem;color:var(--soft);max-width:34ch;margin:24px 0}
+.btn{display:inline-block;font:600 1rem 'Bricolage Grotesque',sans-serif;padding:13px 22px;border:2px solid #10261f;background:var(--leaf);color:#10261f;box-shadow:4px 4px 0 #10261f;text-decoration:none;cursor:pointer;margin:0 10px 10px 0}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #10261f}
+figure{position:relative}
+figure img{display:block;width:100%;max-width:100%;border-radius:200px 200px 16px 16px;border:6px solid var(--card)}
+figcaption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font-family:Silkscreen,monospace;padding:6px 14px;white-space:nowrap}
+section{padding-top:56px;padding-bottom:8px}
+h2{font-size:2.2rem;line-height:1.1;margin-bottom:20px}
+.about{max-width:62ch}
+.card ul,.card ol{padding-left:20px;margin:10px 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+h3{font-size:1.25rem;margin-bottom:6px}
+.card p{color:var(--soft)}
+.board{background:#10261f;color:#fff;padding:28px;border:4px solid var(--leaf);display:grid;grid-template-columns:auto 1fr;gap:10px 32px;align-items:center}
+.rank{font:clamp(4rem,14vw,8rem)/1 Silkscreen,monospace;color:#d9e64a}
+.board h3{font-size:1.6rem}
+footer{margin-top:72px;background:#10261f;color:#eef7f4}
+.grass{height:24px;background:linear-gradient(90deg,#6fae35 50%,#8cc63f 0) 0 0/32px 12px repeat-x,linear-gradient(90deg,#6fae35 25%,transparent 0 50%,#4f8a2b 0 75%,transparent 0) 0 12px/64px 12px repeat-x}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding-top:44px;padding-bottom:36px}
+footer h2{color:#d9e64a}
+footer p{margin-bottom:18px;color:#b7cdc6}
+footer h3{margin-bottom:12px}
+.links a{display:block;color:#eef7f4;text-decoration:none;padding:4px 0}
+.links a:hover{color:#d9e64a;text-decoration:underline}
+footer .btn{border-color:#000;box-shadow:4px 4px 0 #000}
+#msg{display:block}
+.base{border-top:1px solid #2c4a41;padding-top:18px;padding-bottom:24px;font:.8rem Silkscreen,monospace;color:#b7cdc6}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.board{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#theme{font:600 .9rem 'Bricolage Grotesque',sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:2px 14px;cursor:pointer}
+.tab{background:var(--card);color:var(--ink)}
+.tab[aria-pressed=true]{background:var(--leaf);color:#10261f}
+a,p,li{overflow-wrap:anywhere}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+video{height:auto}
+@media(max-width:900px) and (min-width:761px){.hero{gap:24px}h1{font-size:4.2rem}}
+@media(max-width:760px){.hero{text-align:left;padding-top:8px}figure{max-width:440px;width:100%;margin:auto}nav{gap:4px 16px}nav b{width:100%}nav a,#theme{padding:8px 0}#theme{padding:6px 14px}section{padding-top:40px}h2{font-size:1.8rem}}
+@media(max-width:400px){.w{padding-left:14px;padding-right:14px}h1{font-size:2.9rem}.hero .btn,.tab{width:100%;text-align:center;margin-right:0}.card,.board{padding:18px}}
+nav.w{padding-top:14px;padding-bottom:14px}
+#theme{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%}
+#theme::after{content:'Switch mode';position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;background:#10261f;color:#fff;font-size:.8rem;padding:4px 8px;border-radius:6px;visibility:hidden;pointer-events:none;z-index:5}
+#theme:hover::after,#theme:focus-visible::after{visibility:visible}
+section.w{padding-top:56px}
+@media(max-width:760px){section.w{padding-top:40px}nav{font-size:15px;column-gap:14px}nav a{padding:6px 0}}
+.skin{width:max-content;margin:28px auto 0;text-align:center}.skin svg{display:block;margin:auto}.skin figcaption{position:static;transform:none;display:inline-block;margin-top:10px}
+.time{list-style:none;padding:0 0 0 20px;margin-top:24px;border-left:4px solid var(--leaf)}.time li{margin-bottom:14px}.time b{display:block;font-family:Silkscreen,monospace}
+.badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 22px}
+.badges li{border:2px solid var(--sky);border-radius:6px;padding:4px 10px;font-weight:600;font-size:.9rem;background:var(--card)}
+.hero{position:relative;isolation:isolate}
+.cloud{position:absolute;z-index:-1;top:30px;left:35%;width:120px;height:26px;background:var(--sky);opacity:.18;box-shadow:28px -22px 0 -2px var(--sky);animation:drift 14s ease-in-out infinite alternate}
+.c2{top:auto;bottom:8px;left:8%;animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translateX(120px)}}
+.shot{margin:0 0 14px}.shot svg,.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:0}
+.shot small{color:var(--soft);font-size:.75rem}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0003}
+.js section{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}.js section.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}.js section{opacity:1;transform:none;transition:none}}
+.lb{max-width:640px;margin:28px auto 0}.lb img{width:100%;height:auto;border-radius:8px;border:4px solid var(--leaf)}.lb figcaption{position:static;transform:none;white-space:normal;background:none;color:var(--soft);font:.9rem sans-serif;text-align:center;padding:8px 0}
+#mc{width:130px;height:220px;margin:auto;position:relative;perspective:700px}#mc div{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transition:transform .1s linear}#mc canvas{position:absolute;image-rendering:pixelated;backface-visibility:hidden}
+h2{font-family:Silkscreen,monospace;font-weight:400;font-size:1.7rem;border-bottom:4px solid var(--leaf);width:fit-content;padding-bottom:6px}
+.card,.badges li,.lb img,#theme{border-radius:0}.shot svg,.shot img{border-radius:0}
+.card:hover{transform:none;box-shadow:none}
+.shot img[src="hype-logo.jpg"]{object-position:50% 55%}
+#hud{position:fixed;z-index:20;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:#10261f;color:#fff;font:11px/1.8 Silkscreen,monospace;text-align:center}#xp{height:6px;width:0;background:#7ddc3a;transition:width .4s}
+.confetti{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+#done{position:fixed;z-index:31;left:50%;top:40%;transform:translate(-50%,-50%);width:min(360px,86vw);padding:22px;text-align:center;pointer-events:none;color:#fff;background:#10261ff2;border:1px solid #7ddc3a80;border-radius:14px;box-shadow:0 20px 60px #0007,0 0 40px #7ddc3a40}
+#done span{display:block;font-size:2.2rem}#done b{display:block;font:2rem Silkscreen,monospace;color:#7ddc3a;letter-spacing:.04em}#done small{font-size:1rem;color:#cfe3dc}
+#xp{box-shadow:0 0 10px #7ddc3a;transition:width .8s cubic-bezier(.22,1,.36,1)!important}
+footer{padding-bottom:30px}
+.pogo{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:28px}.pogo img{width:160px;height:160px;image-rendering:pixelated;background:#fff;padding:6px}
+#bookbtn{position:fixed;z-index:22;right:14px;bottom:calc(38px + env(safe-area-inset-bottom,0px));width:62px;height:62px;padding:5px;cursor:pointer;background:#8b8b8b;border:3px solid;border-color:#373737 #fff #fff #373737}
+#bookbtn img{display:block;width:100%;height:100%;image-rendering:pixelated}#bookbtn:hover{background:#c5c5c5}
+#bookbtn::after{content:'Book and Quill';position:absolute;right:calc(100% + 10px);top:50%;white-space:nowrap;font:22px VT323,monospace;color:#fff;background:#160716;border:2px solid #3b0f8a;box-shadow:0 0 12px #7b3ff266;padding:4px 12px;pointer-events:none;visibility:hidden;opacity:0;clip-path:inset(-20px -20px -20px 100%);transform:translate(28px,-50%);transition:transform .4s cubic-bezier(.2,1.4,.4,1),clip-path .35s ease-out,opacity .25s,visibility .4s}
+#bookbtn:hover::after,#bookbtn:focus-visible::after{visibility:visible;opacity:1;clip-path:inset(-20px);transform:translate(0,-50%)}
+@media(prefers-reduced-motion:reduce){#bookbtn::after{transition:none}}
+#book{position:fixed;z-index:40;inset:0;display:grid;place-items:center;background:#000a;font-family:VT323,monospace}#book[hidden]{display:none}
+.paper{position:relative;width:min(330px,calc(100vw - 32px));height:min(430px,66vh);display:flex;flex-direction:column;padding:16px 22px 46px;background:#fbf3d9;color:#111;border:4px solid #000;box-shadow:inset 14px 0 0 #e6d5a8,0 0 0 8px #7a3f1d,0 0 0 12px #000;font-size:21px;line-height:1.15}
+.pno{text-align:right;margin-bottom:10px}#page{flex:1;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#q{flex:1;border:0;background:none;resize:none;font:inherit;color:#111;outline:0;caret-color:#111}#q::placeholder{color:#8a7a55}
+.arr{position:absolute;bottom:8px;border:0;background:none;color:#7a3f1d;font-size:24px;cursor:pointer;padding:2px 10px}#prev{left:22px}#next{right:14px}
+.mcrow{display:flex;gap:8px;justify-content:center;margin-top:24px}.mc{flex:1;font:22px VT323,monospace;color:#fff;text-shadow:2px 2px #3f3f3f;background:#727272;border:2px solid #000;box-shadow:inset 2px 2px #b5b5b5,inset -2px -3px #4a4a4a;padding:7px;cursor:pointer}
+.mc:hover:enabled{background:#7b86b8;color:#ffffa0}.mc:disabled{color:#a0a0a0;background:#333;box-shadow:none;cursor:default}
+#shade{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#shade::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;background:#10261f;color:#fff;font-size:.8rem;padding:4px 8px;border-radius:6px;visibility:hidden;pointer-events:none;z-index:5}
+#shade:hover::after,#shade:focus-visible::after{visibility:visible}#shade[aria-pressed=true]{background:#ffd54a;color:#10261f;box-shadow:0 0 14px #ffc83d}
+#fx{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s;--sun:#ffd27a;--tint:#ff9d3c}
+:root[data-theme=dark] #fx{--sun:#9fc4ff;--tint:#3b5bd6}.shaders #fx{opacity:1;visibility:visible}
+#fx>*{position:absolute}#fx .tint{inset:0;background:linear-gradient(200deg,var(--tint),transparent 55%,#1d8f6a);mix-blend-mode:soft-light;opacity:.85}
+#fx .rays{width:200vmax;height:200vmax;top:-100vmax;right:-100vmax;background:repeating-conic-gradient(from 0deg,var(--sun) 0 3deg,transparent 7deg 15deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 80%);mask:radial-gradient(closest-side,#000,transparent 80%);mix-blend-mode:screen;opacity:.28;animation:spin 90s linear infinite}
+#fx .sun{width:60vmax;height:60vmax;top:-30vmax;right:-30vmax;background:radial-gradient(closest-side,#fff,var(--sun) 25%,transparent);mix-blend-mode:screen;opacity:.5;animation:glow 5s ease-in-out infinite alternate}
+#fx .vig{inset:0;box-shadow:inset 0 0 14vmax #0006}
+#fx b{width:6px;height:6px;background:var(--sun);box-shadow:0 0 10px 3px var(--sun);bottom:-10px;animation:rise 11s linear infinite}
+nav.w{position:relative;z-index:19}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{to{opacity:.55;transform:scale(1.12)}}@keyframes rise{to{transform:translate(40px,-105vh);opacity:0}}
+.shaders img,.shaders video,.shaders .card{filter:saturate(1.3) contrast(1.06)}.shaders h1,.shaders h2{text-shadow:0 0 18px #ffc85a99}
+@media(prefers-reduced-motion:reduce){#fx *{animation:none!important}#fx b{display:none}}
+</style>
+</head>
+<body>
+<nav class="w"><b>Manjeet8121</b><a href="#projects">Projects</a><a href="#animation">Animation</a><a href="#gaming">Gaming</a><a href="#about">About</a><a href="#builds">PC builds</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Switch mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></button><button id="shade" type="button" aria-pressed="false" data-tip="Shaders: Off" aria-label="Shaders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></nav>
+<main>
+<header class="w hero"><i class="cloud"></i><i class="cloud c2"></i>
+<div><h1>Manjeet<br>Gupta</h1>
+<p>I build websites and apps, play competitive Bedwars, and like figuring out how tech works.</p>
+<ul class="badges"><li>#1 Pika Bedwars 2025</li><li>Server developer</li></ul>
+<a class="btn" href="#projects">See what I can do</a><a class="btn" href="#contact">Contact me</a></div>
+<figure><img src="manjeet.jpg" alt="Illustrated portrait of Manjeet smiling under green trees"><figcaption>Manjeet8121</figcaption></figure>
+</header>
+<section class="w" id="projects"><h2>Projects</h2><div class="grid">
+<div class="card"><figure class="shot"><img src="driver.jpg" alt="Concept graphic of a camera tracking a driver’s face and eyes" style="aspect-ratio:auto;height:auto" loading="lazy"><small>Concept image</small></figure><h3>Driver Monitoring System</h3><p>A 2025 school project using Arduino. It watches the driver’s eyes to check for sleep. If the driver dozes off while the car is on:</p><ol><li>A loud alarm sounds and the car’s red lights turn on.</li><li>A small pump above the seat splashes water on the driver.</li><li>If the driver is still asleep, the car stops by itself within a few seconds.</li></ol></div>
+<div class="card"><figure class="shot"><svg viewBox="0 0 320 180" role="img" aria-label="Nether Mart graphic listing server setups, plugins, configs, builds and wallpapers" font-family="sans-serif" font-weight="700"><rect width="320" height="180" fill="#35101a"/><text x="18" y="34" font-size="22" fill="#ffb347">NETHER MART</text><rect x="18" y="57" width="8" height="8" fill="#ffb347"/><text x="34" y="66" font-size="13" fill="#fff">Server setups</text><rect x="18" y="79" width="8" height="8" fill="#ffb347"/><text x="34" y="88" font-size="13" fill="#fff">Plugins</text><rect x="18" y="101" width="8" height="8" fill="#ffb347"/><text x="34" y="110" font-size="13" fill="#fff">Configs</text><rect x="18" y="123" width="8" height="8" fill="#ffb347"/><text x="34" y="132" font-size="13" fill="#fff">Builds</text><rect x="18" y="145" width="8" height="8" fill="#ffb347"/><text x="34" y="154" font-size="13" fill="#fff">Wallpapers</text><path fill="#5fae3f" d="M188 90l24-12 24 12-24 12z"/><path fill="#8a5a38" d="M188 90l24 12v24l-24-12z"/><path fill="#6b432a" d="M236 90l-24 12v24l24-12z"/><path fill="#6fc14a" d="M236 90l24-12 24 12-24 12z"/><path fill="#8a5a38" d="M236 90l24 12v24l-24-12z"/><path fill="#6b432a" d="M284 90l-24 12v24l24-12z"/><path fill="#7ed157" d="M212 102l24-12 24 12-24 12z"/><path fill="#8a5a38" d="M212 102l24 12v24l-24-12z"/><path fill="#6b432a" d="M260 102l-24 12v24l24-12z"/><path fill="#ff7a3c" d="M212 66l24-12 24 12-24 12z"/><path fill="#8a5a38" d="M212 66l24 12v24l-24-12z"/><path fill="#6b432a" d="M260 66l-24 12v24l24-12z"/></svg></figure><h3>Nether Mart</h3><p>A Minecraft store site I built with Google Sites, featuring server setups, plugins, configs, builds and wallpapers.</p><p><a href="https://sites.google.com/view/nether-mart/home" target="_blank" rel="noopener">Visit Nether Mart</a></p></div>
+<div class="card"><figure class="shot"><img src="hype-logo.jpg" alt="Hype Creators logo" loading="lazy"></figure><h3>Hype Creators</h3><p>A site I built with Google Sites for my Minecraft server setup service, with Copper, Iron, Gold and Diamond plans.</p><p><a href="https://sites.google.com/view/hype-creators/home" target="_blank" rel="noopener">Visit Hype Creators</a></p></div>
+<div class="card"><figure class="shot"><img src="shot.jpg" alt="Screenshot of this portfolio website"></figure><h3>This portfolio website</h3><p>My personal site, made with HTML, CSS and a little JavaScript, with help from AI.</p></div>
+</div></section>
+<section class="w" id="animation"><h2>Minecraft animation</h2>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="animation.mp4" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border:4px solid var(--leaf)"></video>
+<p class="about" style="margin-top:12px">A short fight scene: my character against a group of zombies.</p></section>
+<section class="w" id="gaming"><h2>Gaming</h2>
+<div class="board"><div class="rank">#3</div><div><h3>All-time Bedwars, Quads, on PikaNetwork</h3><p>I play Minecraft Java Edition, mostly Bedwars. On PikaNetwork, people know me as Manjeet8121 (network level 100).</p><p><a style="color:#d9e64a" href="https://stats.pika-network.net/player/Manjeet8121" target="_blank" rel="noopener">View my PikaNetwork stats</a></p></div></div>
+<figure class="lb"><img src="leaderboard.png" width="755" height="625" loading="lazy" alt="PikaNetwork BedWars Quad total wins leaderboard showing Manjeet8121 at number 3 with 8,648 wins"><figcaption>Quad mode, total wins: 8,648 at the time of this screenshot</figcaption></figure>
+<figure class="skin"><div id="mc" role="img" aria-label="Manjeet’s 3D Minecraft character"><div id="rig"><div id="torso"></div><div id="head"></div></div></div><figcaption>Manjeet8121</figcaption></figure>
+<div class="card pogo"><img src="pogo-qr.png" alt="Pokémon GO friend QR code for ManjeetGamerz"><div><h3>Add me on Pokémon GO</h3><p>ManjeetGamerz<br><b>9151 7644 3889</b></p><button class="btn" type="button" id="pogo">Copy trainer code</button><span id="pogomsg" role="status"></span></div></div>
+<h3 style="margin-top:28px">Achievements</h3><div class="grid">
+<div class="card"><h3>#1 in Pika Bedwars</h3><p>Ranked first in 2025.</p></div>
+<div class="card"><h3>Titan rank</h3><p>In Bedwars.</p></div>
+<div class="card"><h3>SkyGod</h3><p>In OpSkyBlock.</p></div>
+</div></section>
+<section class="w" id="about"><h2>About me</h2>
+<p class="about">I’m a commerce student from Uttar Pradesh who loves making websites, apps and programs. I scored 88% in Class 10 (2025–26), and I’m currently working on getting better at using AI.</p>
+<p class="about" style="margin-top:12px">Off the PC, I’ve played Pokémon Unite, Pokémon GO and Shadow Fight, and I enjoy anime like Demon Slayer, Attack on Titan and Death Note.</p>
+<ol class="time"><li><b>2020</b> Started a YouTube channel, later reaching about 500 subscribers.</li><li><b>2025</b> Built the Driver Monitoring System.</li><li><b>2025</b> Ranked #1 in Pika Bedwars.</li><li><b>2025–26</b> Scored 88% in Class 10.</li><li><b>Now</b> Developing Minecraft servers and learning more about AI.</li></ol></section>
+<section class="w" id="builds"><h2>PC budget picker</h2><button class="btn tab" data-b="40" aria-pressed="true">₹40k</button><button class="btn tab" data-b="60" aria-pressed="false">₹60k</button><button class="btn tab" data-b="80" aria-pressed="false">₹80k</button><div class="card build" id="b40"><h3>Around ₹40k</h3><ul><li>Ryzen 5 5600GT with built-in graphics, stock cooler</li><li>A520M motherboard</li><li>16GB (2×8GB) DDR4 RAM</li><li>512GB NVMe or SATA SSD</li><li>MSI MAG A550BN power supply</li><li>Airflow cabinet under ₹2k</li></ul><p>Start with the built-in graphics. Adding a graphics card later gives a huge performance boost.</p></div><div class="card build" id="b60" hidden><h3>Around ₹60k</h3><ul><li>Ryzen 5 5600, stock cooler</li><li>Radeon RX 7600 8GB</li><li>MSI B550 motherboard</li><li>16GB (2×8GB) DDR4 RAM</li><li>512GB NVMe or SATA SSD</li><li>MSI MAG A550BN power supply</li><li>Airflow cabinet under ₹2k</li></ul></div><div class="card build" id="b80" hidden><h3>Around ₹80k</h3><ul><li>Ryzen 5 5600, stock cooler</li><li>GeForce RTX 3060 12GB</li><li>B550M-K motherboard</li><li>16GB (2×8GB) DDR4 RAM</li><li>1TB NVMe or SATA SSD</li><li>MSI MAG A650BN power supply</li><li>Airflow cabinet, ₹2–3k</li></ul></div><p class="about" style="margin-top:12px">Prices keep changing. <a href="#contact">Contact me</a> for a build at current prices.</p></section>
+<section class="w" id="skills"><h2>Skills and work</h2><div class="grid">
+<div class="card"><h3>Coding</h3><p>HTML, CSS, Python (basic) and Arduino (basic). I love making websites, apps and programs.</p></div>
+<div class="card"><h3>Minecraft server development</h3><p>I work as a professional Minecraft server developer.</p></div>
+<div class="card"><h3>Minecraft animation</h3><p>I have also worked as a professional Minecraft animator.</p></div>
+<div class="card"><h3>YouTube and editing</h3><p>Started a channel in 2020 and grew it to about 500 subscribers. I no longer upload, but I learned video editing, thumbnail design and how YouTube works.</p></div>
+<div class="card"><h3>PC hardware</h3><p>Tell me your budget and I can suggest the best PC build for it.</p></div>
+<div class="card"><h3>Using AI</h3><p>Actively learning to use AI tools at a more advanced level.</p></div>
+<div class="card"><h3>Chess</h3><p>Rated around 1500 Elo.</p></div>
+</div></section>
+
+</main>
+<footer id="contact"><div class="grass" aria-hidden="true"></div>
+<div class="w fg">
+<div><h2>Let’s talk</h2><p>Want a PC build suggestion, a game or a project chat? Find me on Discord or email me.</p><p><a style="color:#d9e64a" href="mailto:manjeetgupta812111@gmail.com">manjeetgupta812111@gmail.com</a></p><button class="btn" id="copy">Copy Discord name</button><span id="msg" role="status"></span></div>
+<div class="links"><h3>Explore</h3><a href="#about">About</a><a href="#projects">Projects</a><a href="#animation">Animation</a><a href="#builds">PC builds</a><a href="#skills">Skills and work</a><a href="#gaming">Gaming</a></div>
+<div><h3>Find me as</h3><p>Manjeet8121<br>Discord, PikaNetwork and in games</p></div>
+</div>
+<div class="w base">© 2026 Manjeet Gupta</div></footer>
+<script>
+document.getElementById('copy').onclick=async()=>{const m=document.getElementById('msg');try{await navigator.clipboard.writeText('Manjeet8121');m.textContent='Copied Manjeet8121'}catch(e){m.textContent='Discord: Manjeet8121'}};
+const root=document.documentElement,tb=document.getElementById('theme');
+const setTheme=t=>{root.dataset.theme=t;};
+let saved;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved||root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('theme',t)}catch(e){}};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===t));document.querySelectorAll('.build').forEach(d=>d.hidden=d.id!=='b'+t.dataset.b)});
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}));root.classList.add('js');document.querySelectorAll('section').forEach(x=>o.observe(x))}
+const U=6,rig=document.getElementById('rig'),torso=document.getElementById('torso'),head=document.getElementById('head'),skin=new Image();
+function box(to,u,v,w,h,d,x,y,g){const W=(w+g)*U,H=(h+g)*U,D=(d+g)*U;
+[[u+d,v+d,w,h,W,H,`translateZ(${D/2}px)`],[u+2*d+w,v+d,w,h,W,H,`rotateY(180deg) translateZ(${D/2}px)`],
+[u,v+d,d,h,D,H,`rotateY(-90deg) translateZ(${W/2}px)`],[u+d+w,v+d,d,h,D,H,`rotateY(90deg) translateZ(${W/2}px)`],
+[u+d,v,w,d,W,D,`rotateX(90deg) translateZ(${H/2}px)`],[u+d+w,v,w,d,W,D,`rotateX(-90deg) translateZ(${H/2}px)`]
+].forEach(([sx,sy,sw,sh,cw,ch,t])=>{const c=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d').drawImage(skin,sx,sy,sw,sh,0,0,sw,sh);
+c.style.cssText=`width:${cw+.6}px;height:${ch+.6}px;left:${-cw/2}px;top:${-ch/2}px;transform:translate3d(${x*U}px,${y*U}px,0) ${t}`;to.appendChild(c)})}
+const pose=(x,y)=>{rig.style.transform=`rotateX(-8deg) rotateY(${-18+x*10}deg)`;
+head.style.transform=`translateY(${-8*U}px) rotateY(${18+x*28}deg) rotateX(${-8-y*20}deg) translateY(${8*U}px)`};
+skin.onload=()=>{[[0,0,0],[32,0,1]].forEach(([u,v,g])=>box(head,u,v,8,8,8,0,-12,g));
+[[16,16,8,4,0,-2,0],[16,32,8,4,0,-2,.5],[40,16,4,4,-6,-2,0],[40,32,4,4,-6,-2,.5],[32,48,4,4,6,-2,0],[48,48,4,4,6,-2,.5],
+[0,16,4,4,-2,10,0],[0,32,4,4,-2,10,.5],[16,48,4,4,2,10,0],[0,48,4,4,2,10,.5]].forEach(([u,v,w,d,x,y,g])=>box(torso,u,v,w,12,d,x,y,g));pose(0,0)};
+skin.src='skin.png';
+const look=e=>{const r=document.getElementById('mc').getBoundingClientRect(),c=v=>Math.max(-1,Math.min(1,v));
+pose(c((e.clientX-r.left-r.width/2)/300),c((e.clientY-r.top-40)/300))};
+addEventListener('pointermove',look);addEventListener('pointerdown',look);
+
+
+</script>
+<div id="hud"><div id="xp"></div><span id="xpt" role="status">Scroll to explore</span></div>
+<script>
+(()=>{const secs=[...document.querySelectorAll('section')],seen=new Set();
+function party(){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,m=document.createElement('div');m.id='done';m.setAttribute('role','status');m.innerHTML='<span aria-hidden="true">🎉</span><b>Level Up!</b><small>You explored everything</small>';document.body.appendChild(m);
+m.animate(calm?[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{opacity:0}]:[{opacity:0,transform:'translate(-50%,-30%) scale(.92)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.14},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.86},{opacity:0,transform:'translate(-50%,-64%) scale(.98)'}],{duration:4200,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).onfinish=()=>m.remove();
+if(calm)return;const c=document.createElement('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,r=Math.min(devicePixelRatio||1,2);c.className='confetti';c.width=W*r;c.height=H*r;document.body.appendChild(c);x.scale(r,r);
+const cols=['#7ddc3a','#d9e64a','#4cc3d4','#ffd54a','#fff'],bits=Array.from({length:W<600?90:160},(_,i)=>{const d=i%2?1:-1,a=(52+Math.random()*30)*Math.PI/180,v=Math.sqrt(H)*(.4+Math.random()*.34);return{x:d>0?0:W,y:H,vx:d*Math.cos(a)*v*Math.min(1.3,W/H+.3),vy:-Math.sin(a)*v,s:5+Math.random()*6,a:Math.random()*6,w:(Math.random()-.5)*.25,c:cols[i%5]}});
+let last=performance.now();const start=last;(function step(now){const k=Math.min(3,(now-last)/16.7),age=now-start;last=now;x.clearRect(0,0,W,H);x.globalAlpha=Math.max(0,Math.min(1,(3600-age)/900));
+bits.forEach(p=>{p.vx*=Math.pow(.985,k);p.vy=p.vy*Math.pow(.985,k)+.3*k;p.x+=p.vx*k;p.y+=p.vy*k;p.a+=p.w*k;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,Math.cos(p.a*2.3));x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.65);x.restore()});
+age<3600?requestAnimationFrame(step):c.remove()})(last)}
+const o=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||seen.has(en.target))return;seen.add(en.target);
+document.getElementById('xp').style.width=seen.size/secs.length*100+'%';
+document.getElementById('xpt').textContent=seen.size===secs.length?'Level up! 100% explored':`Explored ${seen.size}/${secs.length}`;
+if(seen.size===secs.length)party()}),{rootMargin:'0px 0px -15% 0px'});secs.forEach(x=>o.observe(x))})();
+</script>
+<button id="bookbtn" type="button" aria-label="Book and Quill"><img src="book.png" alt=""></button>
+<div id="book" hidden role="dialog" aria-modal="true" aria-label="Book and quill"><div>
+<div class="paper"><div class="pno" id="pno"></div><div id="page" aria-live="polite"></div><textarea id="q" maxlength="200" placeholder="Say hi or ask anything…" aria-label="Message to Manjeet’s Assistant"></textarea>
+<button class="arr" id="prev" type="button" aria-label="Previous page">◀</button><button class="arr" id="next" type="button" aria-label="Next page">▶</button></div>
+<div class="mcrow"><button class="mc" id="send" type="button">Sign &amp; Ask</button><button class="mc" id="bx" type="button">Done</button></div></div></div>
+<script>
+(()=>{const $=i=>document.getElementById(i),book=$('book'),q=$('q'),page=$('page'),hist=[];
+const facts=[...document.querySelectorAll('header,section,footer')].map(e=>e.textContent.replace(/\s+/g,' ')).join('\n');
+const pages=['Hi! I’m Manjeet’s Assistant 👋\n\nChat with me about anything: your day, games, studies, or Manjeet and this site.\n\nTurn the page to begin ▶'];let n=0,busy=false;
+function draw(){const blank=n===pages.length;q.hidden=!blank;page.hidden=blank;if(!blank)page.textContent=pages[n];
+$('pno').textContent=`Page ${n+1} of ${Math.max(pages.length,n+1)}`;$('prev').style.visibility=n?'visible':'hidden';$('next').style.visibility=blank?'hidden':'visible';$('send').disabled=busy||!blank}
+function go(i){n=i;draw();const p=document.querySelector('.paper');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)p.animate([{transform:'scaleX(.92)'},{transform:'scaleX(1)'}],160);if(!q.hidden)q.focus()}
+const toggle=o=>{book.hidden=!o;if(o)go(n)};$('bookbtn').onclick=()=>toggle(true);$('bx').onclick=()=>toggle(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);
+let askCity=false;
+async function weather(t){const m=t.match(/\b(?:in|at|of|for)\s+([\p{L} .-]{2,40})/iu);let city=m?m[1]:askCity?t:'';city=city.replace(/\b(today|now|right now|please)\b|[?.!]/gi,'').trim();
+if(!city){askCity=true;return 'Happy to check! Which city are you in?'}askCity=false;
+try{const g=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(city))).json(),c=g.results[0];
+const w=(await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.latitude}&longitude=${c.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation`)).json()).current;
+return `Right now in ${c.name}, ${c.country}: ${w.temperature_2m}°C, humidity ${w.relative_humidity_2m}%, wind ${w.wind_speed_10m} km/h, ${w.precipitation>0?'with some rain or snow':'no rain at the moment'}. (Source: Open-Meteo)`}
+catch(e){return 'I couldn’t get live weather for that from here, so I won’t guess. A weather app will have it.'}}
+function basic(x){x=x.toLowerCase();if(/^(hi|hii+|hey|hello|yo|namaste)\b/.test(x))return 'Hey! Nice to see you. How’s your day going?';if(/how are you|how r u/.test(x))return 'I’m an AI, but I’m in a cheerful mood for a chat! How about you?';if(/\b(sad|bored|tired|stressed|upset)\b/.test(x))return 'Sorry you’re feeling that way. Talking to a friend or someone you trust can really help. What’s been going on?';const a=[[/contact|discord|email|gmail|reach/,'Discord: Manjeet8121\nEmail: manjeetgupta812111@gmail.com'],[/pok|trainer|friend/,'Pokémon GO: ManjeetGamerz\nTrainer code: 9151 7644 3889'],[/rank|bedwar|pika|minecraft|game/,'Manjeet was #1 in Pika Bedwars in 2025 and is #3 all-time in Quads.'],[/\bpc\b|build|budget/,'See the PC budget picker for ₹40k, ₹60k and ₹80k builds. Prices change, so contact Manjeet.'],[/project|driver|site|web/,'Projects: Driver Monitoring System, Nether Mart, Hype Creators and this portfolio.'],[/skill|code|python|html/,'HTML, CSS, basic Python, basic Arduino and Minecraft server development.'],[/who|manjeet|about/,'Manjeet Gupta (Manjeet8121) is a commerce student from Uttar Pradesh who builds websites and apps.']].find(r=>r[0].test(x));return a?a[1]:'Full chat isn’t available right now, but I can tell you about Manjeet’s projects, skills, gaming, PC builds or contacts.'}
+const split=t=>t.match(/[\s\S]{1,190}(?=\s|$)|[\s\S]{1,190}/g).map(x=>x.trim());
+async function ask(){const t=q.value.trim();if(!t||busy)return;busy=true;q.value='';const at=pages.length;pages.push('Q: '+t,'The quill is writing…');go(at+1);let a;
+try{if(askCity&&t.split(/\s+/).length>4)askCity=false;if(askCity||/weather|temperature|mausam/i.test(t)){a=await weather(t);hist.push({role:'user',content:t},{role:'assistant',content:a})}else{const r=await fetch('https://calm-sky-7e18.manjeetgupta812111.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...hist.slice(-6),{role:'user',content:t}]})});if(!r.ok)throw 0;a=(await r.json()).reply;if(!a)throw 0;hist.push({role:'user',content:t},{role:'assistant',content:a})}}catch(e){a=basic(t)}
+const parts=split(a);pages.splice(at+1,1,...parts);busy=false;
+if(n===at+1){let i=0;const full=parts[0],tick=()=>{if(n!==at+1)return;page.textContent=full.slice(0,i+=2);if(i<full.length)setTimeout(tick,20)};draw();tick()}else draw()}
+$('send').onclick=ask;q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}};
+$('pogo').onclick=async()=>{try{await navigator.clipboard.writeText('915176443889');$('pogomsg').textContent=' Copied'}catch(e){$('pogomsg').textContent=' 9151 7644 3889'}};draw()})();
+</script>
+<div id="fx" aria-hidden="true"><i class="tint"></i><i class="rays"></i><i class="sun"></i><i class="vig"></i></div>
+<script>
+(()=>{const b=document.getElementById('shade'),fx=document.getElementById('fx');
+for(let i=0;i<18;i++){const m=document.createElement('b');m.style.left=Math.random()*100+'%';m.style.animationDelay=-Math.random()*11+'s';m.style.animationDuration=8+Math.random()*8+'s';fx.appendChild(m)}
+const set=on=>{document.documentElement.classList.toggle('shaders',on);b.setAttribute('aria-pressed',on);b.dataset.tip='Shaders: '+(on?'On':'Off')};
+let v;try{v=localStorage.getItem('shaders')}catch(e){}set(v==='1');
+b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(on);try{localStorage.setItem('shaders',on?'1':'0')}catch(e){}}})();
+</script>
+</body>
+</html>
