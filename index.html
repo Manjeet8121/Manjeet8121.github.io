@@ -120,6 +120,11 @@ nav.w{position:relative;z-index:19}
 @media(prefers-reduced-motion:reduce){#fx *{animation:none!important}#fx b{display:none}}
 #page{min-height:0;margin-bottom:8px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7a3f1d #e6d5a8}#page p{margin:0 0 12px}#page .me{color:#7a3f1d;border-left:3px solid #7a3f1d;padding-left:8px}
 .paper{padding-bottom:12px}#q{flex:none;height:56px;border-top:2px dashed #b89c66;padding-top:6px}
+#xpt{display:block;width:100%;background:none;border:0;color:#fff;font:inherit;line-height:2.2;cursor:pointer}
+.note{position:fixed;z-index:29;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 24px));max-height:70vh;overflow-y:auto;background:#10261f;color:#fff;border:3px solid #d9e64a;border-radius:12px;padding:18px;box-shadow:0 16px 48px #0008}.note[hidden]{display:none}
+.note>b{display:block;font:1.4rem Silkscreen,monospace;color:#7ddc3a;margin-bottom:8px}.note ul{list-style:none;padding:0;margin:0 0 12px;font-size:.95rem}.note li{padding:3px 0}.note li.ok{color:#9fdc8a}.note p{margin-bottom:10px}
+.note button{font:600 .9rem sans-serif;background:#d9e64a;color:#10261f;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
+#qpanel{bottom:calc(42px + env(safe-area-inset-bottom,0px))}#thanks{top:50%;transform:translate(-50%,-50%);z-index:35;text-align:center}
 </style>
 </head>
 <body>
@@ -202,20 +207,34 @@ addEventListener('pointermove',look);addEventListener('pointerdown',look);
 
 
 </script>
-<div id="hud"><div id="xp"></div><span id="xpt" role="status">Scroll to explore</span></div>
+<div id="hud"><div id="xp"></div><button id="xpt" type="button" aria-expanded="false">Level 0/10</button></div>
+<div id="qpanel" class="note" hidden role="dialog" aria-label="Tasks"><b>Tasks</b><ul id="qlist"></ul><button id="qreset" type="button">Reset</button> <button id="qx" type="button">Close</button></div>
+<div id="thanks" class="note" hidden role="dialog" aria-label="Thank you"><b>🏆 Thank you!</b><p>You reached level 10 and explored my whole site. I really appreciate your time. If you’d like to chat, play or plan a PC build, find me on Discord.</p><p>— Manjeet8121</p><button id="tx" type="button">Close</button></div>
 <script>
-(()=>{const secs=[...document.querySelectorAll('section')],seen=new Set();
-function party(){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,m=document.createElement('div');m.id='done';m.setAttribute('role','status');m.innerHTML='<span aria-hidden="true">🎉</span><b>Level Up!</b><small>You explored everything</small>';document.body.appendChild(m);
+(()=>{function party(title,sub){const old=document.getElementById('done');if(old)old.remove();const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,m=document.createElement('div');m.id='done';m.setAttribute('role','status');m.innerHTML='<span aria-hidden="true">🎉</span><b></b><small></small>';m.querySelector('b').textContent=title;m.querySelector('small').textContent=sub;document.body.appendChild(m);
 m.animate(calm?[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{opacity:0}]:[{opacity:0,transform:'translate(-50%,-30%) scale(.92)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.14},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.86},{opacity:0,transform:'translate(-50%,-64%) scale(.98)'}],{duration:4200,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).onfinish=()=>m.remove();
 if(calm)return;const c=document.createElement('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,r=Math.min(devicePixelRatio||1,2);c.className='confetti';c.width=W*r;c.height=H*r;document.body.appendChild(c);x.scale(r,r);
 const cols=['#7ddc3a','#d9e64a','#4cc3d4','#ffd54a','#fff'],bits=Array.from({length:W<600?90:160},(_,i)=>{const d=i%2?1:-1,a=(52+Math.random()*30)*Math.PI/180,v=Math.sqrt(H)*(.4+Math.random()*.34);return{x:d>0?0:W,y:H,vx:d*Math.cos(a)*v*Math.min(1.3,W/H+.3),vy:-Math.sin(a)*v,s:5+Math.random()*6,a:Math.random()*6,w:(Math.random()-.5)*.25,c:cols[i%5]}});
 let last=performance.now();const start=last;(function step(now){const k=Math.min(3,(now-last)/16.7),age=now-start;last=now;x.clearRect(0,0,W,H);x.globalAlpha=Math.max(0,Math.min(1,(3600-age)/900));
 bits.forEach(p=>{p.vx*=Math.pow(.985,k);p.vy=p.vy*Math.pow(.985,k)+.3*k;p.x+=p.vx*k;p.y+=p.vy*k;p.a+=p.w*k;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,Math.cos(p.a*2.3));x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.65);x.restore()});
 age<3600?requestAnimationFrame(step):c.remove()})(last)}
-const o=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||seen.has(en.target))return;seen.add(en.target);
-document.getElementById('xp').style.width=seen.size/secs.length*100+'%';
-document.getElementById('xpt').textContent=seen.size===secs.length?'Level up! 100% explored':`Explored ${seen.size}/${secs.length}`;
-if(seen.size===secs.length)party()}),{rootMargin:'0px 0px -15% 0px'});secs.forEach(x=>o.observe(x))})();
+const tasks=[['explore','Scroll through the whole site'],['nether','Visit the Nether Mart website'],['hype','Visit the Hype Creators website'],['stats','Verify my stats on PikaNetwork'],['pc','Check all PC builds: ₹40k, ₹60k and ₹80k'],['video','Play my Minecraft animation'],['chat','Chat with Manjeet’s Assistant'],['mode','Switch light/dark mode with the bulb'],['shade','Try the shaders button'],['discord','Copy my Discord name']];
+const $=i=>document.getElementById(i);let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('quests')||'[]').filter(k=>tasks.some(t=>t[0]===k)))}catch(e){}
+function draw(){$('xp').style.width=done.size*10+'%';$('xpt').textContent=`Level ${done.size}/10 · Tap for tasks`;
+$('qlist').innerHTML=tasks.map(t=>`<li class="${done.has(t[0])?'ok':''}">${done.has(t[0])?'✅':'⬜'} ${t[1]}</li>`).join('')}
+function finish(id){if(done.has(id))return;done.add(id);try{localStorage.setItem('quests',JSON.stringify([...done]))}catch(e){}draw();
+const last=done.size===10;party('Level '+done.size+'!',tasks.find(t=>t[0]===id)[1]+' ✔');if(last)setTimeout(()=>{$('thanks').hidden=false},1800)}
+const on=(sel,ev,id)=>document.querySelectorAll(sel).forEach(e=>e.addEventListener(ev,()=>finish(id)));
+[['nether-mart','nether'],['hype-creators','hype'],['pika-network','stats']].forEach(([h,id])=>{on(`a[href*="${h}"]`,'click',id);on(`a[href*="${h}"]`,'auxclick',id)});
+const seenPc=new Set();document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{seenPc.add(t.dataset.b);if(seenPc.size===3)finish('pc')}));
+on('video','play','video');on('#theme','click','mode');on('#shade','click','shade');on('#copy','click','discord');
+new MutationObserver(()=>{if(document.querySelector('#page .me'))finish('chat')}).observe(document.body,{childList:true,subtree:true});
+const secs=[...document.querySelectorAll('section')],seen=new Set();
+const o=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){seen.add(en.target);if(seen.size===secs.length)finish('explore')}}),{rootMargin:'0px 0px -15% 0px'});secs.forEach(x=>o.observe(x));
+const panel=o=>{$('qpanel').hidden=!o;$('xpt').setAttribute('aria-expanded',o)};$('xpt').onclick=()=>panel($('qpanel').hidden);$('qx').onclick=()=>panel(false);
+$('qreset').onclick=()=>{done.clear();seenPc.clear();try{localStorage.removeItem('quests')}catch(e){}draw()};
+$('tx').onclick=()=>{$('thanks').hidden=true};draw()})();
 </script>
 <button id="bookbtn" type="button" aria-label="Book and Quill"><img src="book.png" alt=""></button>
 <div id="book" hidden role="dialog" aria-modal="true" aria-label="Book and quill"><div>
