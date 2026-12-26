@@ -132,7 +132,7 @@ nav.w{position:relative;z-index:19}
 #qpanel{bottom:calc(42px + env(safe-area-inset-bottom,0px))}#thanks{top:50%;transform:translate(-50%,-50%);z-index:35;text-align:center}
 .lbrow{display:flex;align-items:center;justify-content:center;gap:32px;margin-top:28px}.lbrow .lb{flex:0 1 620px;margin:0}.lbrow .skin{flex:none;margin:0}
 @media(max-width:760px){.lbrow{flex-direction:column}.lbrow .lb{flex:none;width:100%}}
-.picker{padding:0;overflow:hidden;margin-top:8px}#status{padding:10px 18px;font-weight:600;background:var(--bg)}#status.good{color:#3d9a1f}#status.bad{color:#d9534f}
+.picker{padding:0;margin-top:8px}#status{padding:10px 18px;font-weight:600;background:var(--bg)}#status.good{color:#3d9a1f}#status.bad{color:#d9534f}
 .pr{display:grid;grid-template-columns:130px 1fr 210px 100px;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
 .picker select,.picker input,.rq input:not([type]),.rq textarea{width:100%;font:15px sans-serif;padding:9px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .shops{display:flex;flex-wrap:wrap;gap:6px}.shops a{font-size:.8rem;border:1px solid var(--line);border-radius:20px;padding:2px 9px;text-decoration:none}
@@ -141,6 +141,8 @@ nav.w{position:relative;z-index:19}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0}.chips input{position:absolute;opacity:0}.chips span{display:block;border:1.5px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}.chips input:checked+span{background:var(--leaf);color:#10261f;border-color:#10261f}.chips input:focus-visible+span{outline:3px solid var(--sky)}
 .rq .inc{font-weight:400}.rq .btn{width:100%;margin-top:6px}
 @media(max-width:760px){.pr{grid-template-columns:1fr}}
+.cb{position:relative;min-width:0}.picker .cb input{width:100%}.dd{position:absolute;z-index:24;left:0;right:0;top:calc(100% + 2px);max-height:260px;overflow-y:auto;background:var(--card);border:1.5px solid var(--sky);border-radius:8px;box-shadow:0 10px 30px #0004}.dd[hidden]{display:none}.dd button{display:block;width:100%;text-align:left;font:15px sans-serif;padding:9px 11px;border:0;background:none;color:var(--ink);cursor:pointer}.dd button:hover,.dd button:focus{background:var(--leaf);color:#10261f}
+.card.picker:hover{transform:none}
 </style>
 </head>
 <body>
@@ -299,6 +301,6 @@ let v;try{v=localStorage.getItem('shaders')}catch(e){}set(v==='1');
 b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(on);try{localStorage.setItem('shaders',on?'1':'0')}catch(e){}}})();
 </script>
 <script src="account.js?v=3"></script>
-<script src="picker.js?v=3"></script>
+<script src="picker.js?v=4"></script>
 </body>
 </html>
