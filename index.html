@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>if(location.search.includes('visitor')){Storage.prototype.getItem=()=>null;Storage.prototype.setItem=Storage.prototype.removeItem=()=>{}}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manjeet Gupta (Manjeet8121)</title>
@@ -300,6 +301,7 @@ const set=on=>{document.documentElement.classList.toggle('shaders',on);b.setAttr
 let v;try{v=localStorage.getItem('shaders')}catch(e){}set(v==='1');
 b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(on);try{localStorage.setItem('shaders',on?'1':'0')}catch(e){}}})();
 </script>
+<script src="content.js?v=1"></script>
 <script src="account.js?v=3"></script>
 <script src="picker.js?v=4"></script>
 </body>

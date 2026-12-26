@@ -1,8 +1,11 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title>
-<style>body{font:16px system-ui;max-width:640px;margin:auto;padding:20px;background:#0c1d22;color:#eee}input,button{font:inherit;padding:8px;margin:4px 0}input:not([type=checkbox]){width:100%;box-sizing:border-box}li{margin:6px 0}</style>
+<style>body{font:16px system-ui;max-width:640px;margin:auto;padding:20px;background:#0c1d22;color:#eee}input,button{font:inherit;padding:8px;margin:4px 0}input:not([type=checkbox]){width:100%;box-sizing:border-box}li{margin:6px 0}#ed{width:calc(100vw - 40px);position:relative;left:50%;transform:translateX(-50%)}#site{width:100%;height:75vh;border:3px solid #d9e64a;display:block;margin:auto;background:#fff}button.on{background:#d9e64a}</style>
 <h1>Site admin</h1>
 <div id="login"><input id="pw" type="password" placeholder="Admin password"><button id="in">Sign in</button></div>
-<div id="panel" hidden><h2>Site settings</h2><input id="ann" maxlength="200" placeholder="Announcement shown at the top (empty = none)">
+<div id="panel" hidden><div id="ed"><h2>Website editor</h2>
+<button id="mp">Preview as visitor</button> <button id="me">Edit text</button> <select id="size" aria-label="Screen size"><option value="100%">Computer</option><option value="768px">Tablet</option><option value="390px">Phone</option></select>
+<p id="hint"></p><iframe id="site" title="Website preview"></iframe></div>
+<h2>Site settings</h2><input id="ann" maxlength="200" placeholder="Announcement shown at the top (empty = none)">
 <label><input type="checkbox" id="chat"> AI chat on</label> <label><input type="checkbox" id="signups"> Sign-ups open</label><br><button id="save">Save settings</button>
 <h2>Statistics</h2><p id="stats"></p><h2>Users</h2><ul id="users"></ul>
 <h2>Badges</h2><ul id="bl"></ul><input id="bi" maxlength="4" placeholder="Emoji"><input id="bn" maxlength="30" placeholder="Badge name"><input id="bv" type="number" min="0" max="10" placeholder="Levels needed (0 = you give it by hand)"><button id="add">Add badge</button>
@@ -24,6 +27,16 @@ const list=(id,items,text,label,act)=>{const u=$(id);u.textContent=items.length?
 list('bl',badges,b=>`${b.icon} ${b.name} (${b.levels?b.levels+' levels':'given by hand'})`,'Remove',b=>saveB(badges.filter(y=>y.id!==b.id)));
 list('reqs',x.requests,r=>`${r.from}: ₹${r.budget} · ${r.use||'no details'} · Discord: ${r.discord||'not given'}`,'Done',r=>call('/api/admin/request',{key:r.key},token))}
 $('add').onclick=()=>run(async()=>{if(!$('bn').value.trim())return;await saveB([...badges,{id:'b'+Date.now(),icon:$('bi').value||'⭐',name:$('bn').value.trim(),levels:$('bv').value}]);$('bi').value=$('bn').value=$('bv').value='';await load()});
-$('in').onclick=()=>run(async()=>{token=(await call('/api/login',{name:'admin',password:$('pw').value})).token;$('pw').value='';$('login').hidden=true;$('panel').hidden=false;$('msg').textContent='';await load()});
+let editing=false,content={};const fr=$('site');
+function mode(e){editing=e;$('me').classList.toggle('on',e);$('mp').classList.toggle('on',!e);$('hint').textContent=e?'Click any text to change it. Leave the box empty to hide it. Type RESET to restore the original.':'This is what a signed-out visitor sees. Links and buttons work.';fr.src='index.html?visitor=1&t='+Date.now()}
+fr.onload=()=>{const doc=fr.contentDocument;if(!editing||!doc)return;
+doc.addEventListener('click',ev=>{ev.preventDefault();ev.stopImmediatePropagation();const x=ev.clientX,y=ev.clientY;
+const hit=t=>{const r=doc.createRange();r.selectNodeContents(t);return[...r.getClientRects()].some(b=>x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom)};
+const t=[...ev.target.childNodes].find(c=>c.nodeType===3&&c.nodeValue.trim()&&hit(c));
+let key,current;if(t&&t._orig!==undefined){key=fr.contentWindow.siteText.norm(t._orig);current=t.nodeValue.trim()}else if(ev.target._ph){key=fr.contentWindow.siteText.norm(ev.target._ph);current=ev.target.placeholder}else return;
+const v=prompt('New text:',current);if(v===null)return;
+run(async()=>{content=await call('/api/admin/content',{key,value:v,reset:v==='RESET'},token);fr.contentWindow.siteText.set(content);$('msg').textContent='Saved.'})},true)};
+$('mp').onclick=()=>mode(false);$('me').onclick=()=>mode(true);$('size').onchange=e=>fr.style.width=e.target.value;
+$('in').onclick=()=>run(async()=>{token=(await call('/api/login',{name:'admin',password:$('pw').value})).token;$('pw').value='';$('login').hidden=true;$('panel').hidden=false;$('msg').textContent='';await load();mode(false)});
 $('save').onclick=()=>run(async()=>{await call('/api/admin/settings',{announcement:$('ann').value,chat:$('chat').checked,signups:$('signups').checked},token);$('msg').textContent='Saved. It can take a minute to show.'});
 </script>
