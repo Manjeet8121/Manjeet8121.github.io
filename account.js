@@ -1,15 +1,29 @@
 (()=>{const API='https://manjeet-assistant.manjeetgupta812111.workers.dev';
 async function call(path,body,token){const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error);return d}
-const el=(t,x,p)=>{const e=document.createElement(t);if(x)e.textContent=x;if(p)p.appendChild(e);return e};
+const css=document.createElement('style');css.textContent=`
+#acbtn{font:600 .9rem inherit;font-family:inherit;padding:7px 16px;border:0;border-radius:20px;background:#d9e64a;color:#10261f;cursor:pointer}
+#ac{margin:auto;width:min(380px,calc(100vw - 24px));padding:28px;border:0;border-radius:18px;background:var(--card,#fff);color:var(--ink,#10261f);box-shadow:0 24px 70px #0007}
+#ac::backdrop{background:#0008;backdrop-filter:blur(6px)}#ac[open]{animation:pop .3s cubic-bezier(.22,1,.36,1)}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+#ac h3{font-size:1.5rem;text-align:center}#ac .sub{text-align:center;opacity:.7;font-size:.9rem;margin-bottom:16px}
+#ac .tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg,#eef3f6);margin-bottom:14px}
+#ac button{font:600 .95rem inherit;font-family:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px;background:none;color:inherit}
+#ac .tabs button{flex:1}#ac .tabs .on{background:var(--card,#fff);box-shadow:0 1px 4px #0003}
+#ac label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}#ac input{width:100%;font:16px sans-serif;padding:11px 12px;border:1.5px solid var(--line,#cfe2ee);border-radius:10px;background:var(--bg,#fff);color:inherit}
+#ac input:focus{outline:2px solid #1579bd;border-color:transparent}#ac .main{width:100%;margin-top:16px;background:#1579bd;color:#fff;padding:12px}
+#ac .x{position:absolute;top:10px;right:12px;font-size:1.3rem;padding:2px 8px}#ac .msg{min-height:1.4em;text-align:center;font-size:.9rem;margin-top:10px;color:#d9534f}
+#ac .or{text-align:center;font-size:.8rem;opacity:.6;margin:6px 0 12px}#gbtn{display:flex;justify-content:center}`;document.head.appendChild(css);
 let me='';try{me=localStorage.getItem('user')||''}catch(e){}
-const btn=el('button',me?'👤 '+me:'Sign in',document.querySelector('nav'));btn.type='button';
-btn.style.cssText='font:600 .9rem sans-serif;padding:6px 12px;cursor:pointer';
-const d=el('dialog','',document.body);d.style.cssText='margin:auto;padding:20px;width:min(320px,90vw);border:3px solid #d9e64a;background:#10261f;color:#fff';
-el('h3','Your account',d);const n=el('input','',d),p=el('input','',d),msg=el('p','Use a nickname, not your real name. Don’t reuse a password.',d);
-n.placeholder='Username';p.placeholder='Password (8+ characters)';p.type='password';n.style.cssText=p.style.cssText='width:100%;padding:8px;margin:5px 0;font-size:16px';
-const row=el('div','',d),mk=(t,f)=>{const b=el('button',t,row);b.type='button';b.style.cssText='padding:7px 12px;margin:0 6px 6px 0;cursor:pointer';b.onclick=f;return b};
-const set=(name,token)=>{me=name;try{localStorage.setItem('user',name);localStorage.setItem('token',token)}catch(e){}btn.textContent=name?'👤 '+name:'Sign in'};
-const go=path=>async()=>{msg.textContent='Please wait…';try{const r=await call(path,{name:n.value.trim(),password:p.value});set(r.name,r.token);p.value='';d.close()}catch(e){msg.textContent=e.message}};
-mk('Sign in',go('/api/login'));mk('Create account',go('/api/signup'));mk('Sign out',()=>{set('','');msg.textContent='Signed out.'});mk('Close',()=>d.close());
-btn.onclick=()=>d.showModal();
-call('/api/config').then(c=>{if(!c.announcement)return;const a=el('div',c.announcement);a.style.cssText='background:#d9e64a;color:#10261f;text-align:center;padding:8px;font-weight:600';document.body.prepend(a)}).catch(()=>{})})();
+const btn=document.createElement('button');btn.id='acbtn';btn.type='button';document.querySelector('nav').appendChild(btn);
+const d=document.createElement('dialog');d.id='ac';d.innerHTML=`<button class="x" type="button" aria-label="Close">×</button><h3></h3><p class="sub"></p>
+<div id="acin"><div id="gwrap" hidden><div id="gbtn"></div><p class="or">or use a nickname</p></div><div class="tabs"><button type="button" class="on">Sign in</button><button type="button">Create account</button></div>
+<form><label for="acn">Username</label><input id="acn" autocomplete="username" maxlength="20" placeholder="A nickname, not your real name"><label for="acp">Password</label><input id="acp" type="password" autocomplete="current-password" maxlength="100" placeholder="At least 8 characters"><button class="main">Sign in</button></form></div>
+<button id="acout" type="button" class="main">Sign out</button><p class="msg" role="status"></p>`;document.body.appendChild(d);
+const q=s=>d.querySelector(s);let mode='/api/login';
+const show=()=>{btn.textContent=me?'👤 '+(me.startsWith('g_')?'My account':me):'Sign in';q('h3').textContent=me?'You’re signed in':'Welcome';q('.sub').textContent=me?(me.startsWith('g_')?'Signed in with Google':me):'Sign in to Manjeet’s world';q('#acin').hidden=!!me;q('#acout').hidden=!me;q('.msg').textContent=''};
+const set=(n,t)=>{me=n;try{localStorage.setItem('user',n);localStorage.setItem('token',t)}catch(e){}show()};
+const tabs=d.querySelectorAll('.tabs button');tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));mode=i?'/api/signup':'/api/login';q('form .main').textContent=t.textContent;q('.msg').textContent=''});
+const send=async(path,body)=>{q('.msg').textContent='Please wait…';try{const r=await call(path,body);q('#acp').value='';set(r.name,r.token);d.close()}catch(e){q('.msg').textContent=e.message}};
+q('form').onsubmit=e=>{e.preventDefault();send(mode,{name:q('#acn').value.trim(),password:q('#acp').value})};
+q('.x').onclick=()=>d.close();q('#acout').onclick=()=>set('','');btn.onclick=()=>{show();d.showModal()};show();
+call('/api/config').then(c=>{if(c.announcement){const a=document.createElement('div');a.textContent=c.announcement;a.style.cssText='background:#d9e64a;color:#10261f;text-align:center;padding:8px;font-weight:600';document.body.prepend(a)}
+if(!c.googleClientId)return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=()=>{google.accounts.id.initialize({client_id:c.googleClientId,callback:r=>send('/api/google',{credential:r.credential})});q('#gwrap').hidden=false;google.accounts.id.renderButton(q('#gbtn'),{theme:'outline',size:'large',shape:'pill',width:280})};document.head.appendChild(s)}).catch(()=>{})})();
