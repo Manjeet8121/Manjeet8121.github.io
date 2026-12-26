@@ -272,5 +272,6 @@ const set=on=>{document.documentElement.classList.toggle('shaders',on);b.setAttr
 let v;try{v=localStorage.getItem('shaders')}catch(e){}set(v==='1');
 b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';set(on);try{localStorage.setItem('shaders',on?'1':'0')}catch(e){}}})();
 </script>
+<script src="account.js"></script>
 </body>
 </html>

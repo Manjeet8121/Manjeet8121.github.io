@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title>
+<style>body{font:16px system-ui;max-width:640px;margin:auto;padding:20px;background:#0c1d22;color:#eee}input,button{font:inherit;padding:8px;margin:4px 0}input:not([type=checkbox]){width:100%;box-sizing:border-box}li{margin:6px 0}</style>
+<h1>Site admin</h1>
+<div id="login"><input id="pw" type="password" placeholder="Admin password"><button id="in">Sign in</button></div>
+<div id="panel" hidden><h2>Site settings</h2><input id="ann" maxlength="200" placeholder="Announcement shown at the top (empty = none)">
+<label><input type="checkbox" id="chat"> AI chat on</label> <label><input type="checkbox" id="signups"> Sign-ups open</label><br><button id="save">Save settings</button>
+<h2>Users</h2><ul id="users"></ul></div><p id="msg" role="status"></p>
+<script>
+const API='https://manjeet-assistant.manjeetgupta812111.workers.dev';
+async function call(path,body,token){const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error);return d}
+const $=i=>document.getElementById(i);let token='';
+const run=async f=>{try{await f()}catch(e){$('msg').textContent=e.message}};
+async function load(){const c=await call('/api/config');$('ann').value=c.announcement;$('chat').checked=c.chat;$('signups').checked=c.signups;
+const {users}=await call('/api/admin/users',null,token),ul=$('users');ul.textContent=users.length?'':'No users yet.';
+users.forEach(u=>{const li=document.createElement('li');li.textContent=`${u.name} (joined ${u.created})${u.banned?' – blocked':''} `;
+[[u.banned?'Unblock':'Block',u.banned?'unban':'ban'],['Delete','delete']].forEach(([t,action])=>{const b=document.createElement('button');b.textContent=t;let sure=false;
+b.onclick=()=>run(async()=>{if(action==='delete'&&!sure){sure=true;b.textContent='Click again to delete';return}await call('/api/admin/user',{name:u.name,action},token);await load()});li.appendChild(b)});ul.appendChild(li)})}
+$('in').onclick=()=>run(async()=>{token=(await call('/api/login',{name:'admin',password:$('pw').value})).token;$('pw').value='';$('login').hidden=true;$('panel').hidden=false;$('msg').textContent='';await load()});
+$('save').onclick=()=>run(async()=>{await call('/api/admin/settings',{announcement:$('ann').value,chat:$('chat').checked,signups:$('signups').checked},token);$('msg').textContent='Saved. It can take a minute to show.'});
+</script>
