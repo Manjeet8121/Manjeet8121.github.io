@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My profile | Manjeet8121</title>
+<style>:root{color-scheme:light dark;--bg:#f3f9fd;--card:#fff;--ink:#10261f;--line:#cfe2ee}@media(prefers-color-scheme:dark){:root{--bg:#0c1d22;--card:#142b31;--ink:#eef7f4;--line:#28474e}}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:640px;margin:auto;padding:20px}a{color:#2a93d5}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}h1,h2{margin:0 0 10px}h2{font-size:1.15rem}
+.av{width:64px;height:64px;border-radius:16px;background:#d9e64a;color:#10261f;display:grid;place-items:center;font:700 2rem monospace}.row{display:flex;gap:16px;align-items:center}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#5cbd2c}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:6px 14px;margin:0 6px 6px 0;font-weight:600}
+input,button{font:inherit;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0}input{width:100%}button{background:#1579bd;color:#fff;border:0;cursor:pointer}</style></head><body>
+<p><a href="/">← Back to the portfolio</a></p><div id="mine" hidden>
+<section><div class="row"><div class="av" id="av"></div><div><h1 id="nick"></h1><span id="since"></span></div></div></section>
+<section><h2 id="nickh">Change nickname</h2><form id="nf"><input id="nn" maxlength="20" aria-label="Nickname" placeholder="A nickname, not your real name"><button>Save nickname</button></form></section>
+<section><h2 id="lv"></h2><div class="bar"><i id="fill"></i></div><h2>Badges</h2><div id="badges"></div></section>
+<section><h2>Request a PC build</h2><form id="rf"><input id="bud" type="number" aria-label="Budget in rupees" placeholder="Budget in ₹"><input id="use" maxlength="200" aria-label="Use" placeholder="What will you use it for?"><input id="dc" maxlength="40" aria-label="Discord name" placeholder="Your Discord name, so I can reply"><button>Send request</button></form></section>
+<button id="out">Sign out</button></div>
+<section><h2>🏆 First to reach level 10</h2><ol id="top"></ol></section><p id="msg" role="status"></p>
+<script>(()=>{const API='https://manjeet-assistant.manjeetgupta812111.workers.dev';
+async function call(path,body,token){const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error);return d}
+const $=i=>document.getElementById(i);let token='';try{token=localStorage.getItem('token')||''}catch(e){}
+const run=async f=>{try{await f()}catch(e){$('msg').textContent=e.message}};
+function show(p){$('mine').hidden=false;const n=p.nickname;$('nick').textContent=n||'Choose your nickname';$('nickh').textContent=n?'Change nickname':'Choose a nickname to continue';$('av').textContent=(n||'?')[0].toUpperCase();$('since').textContent='Member since '+p.created;
+$('lv').textContent=`Level ${p.quests.length}/10`;$('fill').style.width=p.quests.length*10+'%';const b=$('badges');b.textContent=p.badges.length?'':'Finish tasks to earn badges.';p.badges.forEach(x=>{const e=document.createElement('span');e.className='badge';e.textContent=x.icon+' '+x.name;b.appendChild(e)})}
+const board=()=>run(async()=>{const {top}=await call('/api/leaderboard'),o=$('top');o.textContent=top.length?'':'Nobody yet. Be the first!';top.forEach(u=>{const li=document.createElement('li');li.textContent=u.name+' · '+u.date;o.appendChild(li)})});
+$('nf').onsubmit=e=>{e.preventDefault();run(async()=>{show(await call('/api/nickname',{nickname:$('nn').value},token));$('msg').textContent='Nickname saved.';board()})};
+$('rf').onsubmit=e=>{e.preventDefault();run(async()=>{await call('/api/request',{budget:$('bud').value,use:$('use').value,discord:$('dc').value},token);e.target.reset();$('msg').textContent='Request sent!'})};
+$('out').onclick=()=>{try{['user','token','quests'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.href='/'};
+board();if(token)run(async()=>show(await call('/api/me',null,token)));else $('msg').textContent='Sign in on the portfolio to see your profile.'})();</script></body></html>

@@ -22,8 +22,15 @@ const q=s=>d.querySelector(s);let mode='/api/login';
 const show=()=>{btn.textContent=me?'👤 '+(me.startsWith('g_')?'My account':me):'Sign in';q('h3').textContent=me?'You’re signed in':'Welcome';q('.sub').textContent=me?(me.startsWith('g_')?'Signed in with Google':me):'Sign in to Manjeet’s world';q('#acin').hidden=!!me;q('#acout').hidden=!me;q('.msg').textContent=''};
 const set=(n,t)=>{me=n;try{localStorage.setItem('user',n);localStorage.setItem('token',t)}catch(e){}show()};
 const tabs=d.querySelectorAll('.tabs button');tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));mode=i?'/api/signup':'/api/login';q('form .main').textContent=t.textContent;q('.msg').textContent=''});
-const send=async(path,body)=>{q('.msg').textContent='Please wait…';try{const r=await call(path,body);q('#acp').value='';set(r.name,r.token);d.close()}catch(e){q('.msg').textContent=e.message}};
+const send=async(path,body)=>{q('.msg').textContent='Please wait…';try{const r=await call(path,body);q('#acp').value='';set(r.name,r.token);d.close();await sync(true)}catch(e){q('.msg').textContent=e.message}};
 q('form').onsubmit=e=>{e.preventDefault();send(mode,{name:q('#acn').value.trim(),password:q('#acp').value})};
-q('.x').onclick=()=>d.close();q('#acout').onclick=()=>set('','');btn.onclick=()=>{show();d.showModal()};show();
+q('.x').onclick=()=>d.close();q('#acout').onclick=()=>set('','');
+// Keep the 10 task levels saved to the signed-in account.
+const local=()=>{try{return JSON.parse(localStorage.getItem('quests')||'[]')}catch(e){return[]}};let last=JSON.stringify(local()),busy=false;
+async function sync(first){let t='';try{t=localStorage.getItem('token')}catch(e){}if(!me||!t||busy)return;busy=true;
+try{const mine=local(),r=await call('/api/progress',{quests:mine,reset:!first&&!mine.length&&last!=='[]'},t);
+if(r.id.startsWith('g_')&&!r.nickname){location.href='profile.html';return}
+const merged=JSON.stringify(r.quests);last=merged;if(r.quests.length>mine.length){localStorage.setItem('quests',merged);location.reload()}}catch(e){}busy=false}
+sync(true);setInterval(()=>{if(JSON.stringify(local())!==last)sync(false)},3000);btn.onclick=()=>{if(me){location.href='profile.html';return}show();d.showModal()};show();
 call('/api/config').then(c=>{if(c.announcement){const a=document.createElement('div');a.textContent=c.announcement;a.style.cssText='background:#d9e64a;color:#10261f;text-align:center;padding:8px;font-weight:600';document.body.prepend(a)}
 if(!c.googleClientId)return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=()=>{google.accounts.id.initialize({client_id:c.googleClientId,callback:r=>send('/api/google',{credential:r.credential})});q('#gwrap').hidden=false;google.accounts.id.renderButton(q('#gbtn'),{theme:'outline',size:'large',shape:'pill',width:280})};document.head.appendChild(s)}).catch(()=>{})})();

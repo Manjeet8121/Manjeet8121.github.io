@@ -4,17 +4,26 @@
 <div id="login"><input id="pw" type="password" placeholder="Admin password"><button id="in">Sign in</button></div>
 <div id="panel" hidden><h2>Site settings</h2><input id="ann" maxlength="200" placeholder="Announcement shown at the top (empty = none)">
 <label><input type="checkbox" id="chat"> AI chat on</label> <label><input type="checkbox" id="signups"> Sign-ups open</label><br><button id="save">Save settings</button>
-<h2>Users</h2><ul id="users"></ul></div><p id="msg" role="status"></p>
+<h2>Statistics</h2><p id="stats"></p><h2>Users</h2><ul id="users"></ul>
+<h2>Badges</h2><ul id="bl"></ul><input id="bi" maxlength="4" placeholder="Emoji"><input id="bn" maxlength="30" placeholder="Badge name"><input id="bv" type="number" min="0" max="10" placeholder="Levels needed (0 = you give it by hand)"><button id="add">Add badge</button>
+<h2>PC build requests</h2><ul id="reqs"></ul></div><p id="msg" role="status"></p>
 <script>
 const API='https://manjeet-assistant.manjeetgupta812111.workers.dev';
 async function call(path,body,token){const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error);return d}
 const $=i=>document.getElementById(i);let token='';
 const run=async f=>{try{await f()}catch(e){$('msg').textContent=e.message}};
-async function load(){const c=await call('/api/config');$('ann').value=c.announcement;$('chat').checked=c.chat;$('signups').checked=c.signups;
+async function load(){const x=await call('/api/admin/extra',null,token);extra(x);const c=await call('/api/config');$('ann').value=c.announcement;$('chat').checked=c.chat;$('signups').checked=c.signups;
 const {users}=await call('/api/admin/users',null,token),ul=$('users');ul.textContent=users.length?'':'No users yet.';
-users.forEach(u=>{const li=document.createElement('li');li.textContent=`${u.name} (joined ${u.created})${u.banned?' – blocked':''} `;
+users.forEach(u=>{const li=document.createElement('li');li.textContent=`${u.display?u.display+' · ':''}${u.name} · level ${(u.quests||[]).length} (joined ${u.created})${u.banned?' – blocked':''} `;
 [[u.banned?'Unblock':'Block',u.banned?'unban':'ban'],['Delete','delete']].forEach(([t,action])=>{const b=document.createElement('button');b.textContent=t;let sure=false;
-b.onclick=()=>run(async()=>{if(action==='delete'&&!sure){sure=true;b.textContent='Click again to delete';return}await call('/api/admin/user',{name:u.name,action},token);await load()});li.appendChild(b)});ul.appendChild(li)})}
+b.onclick=()=>run(async()=>{if(action==='delete'&&!sure){sure=true;b.textContent='Click again to delete';return}await call('/api/admin/user',{name:u.name,action},token);await load()});li.appendChild(b)});x.badges.filter(b=>!b.levels).forEach(bd=>li.appendChild(mk(((u.badges||[]).includes(bd.id)?'Remove ':'Give ')+bd.name,()=>call('/api/admin/user',{name:u.name,action:'give',badge:bd.id},token))));ul.appendChild(li)})}
+function mk(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=()=>run(async()=>{await f();await load()});return b}
+let badges=[];const saveB=l=>call('/api/admin/badges',{badges:l},token);
+function extra(x){badges=x.badges;const s=x.stats;$('stats').textContent=`Total users: ${s.total} · New this week: ${s.week} · Finished all levels: ${s.finished} · Build requests: ${s.requests}`;
+const list=(id,items,text,label,act)=>{const u=$(id);u.textContent=items.length?'':'None yet.';items.forEach(i=>{const li=document.createElement('li');li.textContent=text(i)+' ';li.appendChild(mk(label,()=>act(i)));u.appendChild(li)})};
+list('bl',badges,b=>`${b.icon} ${b.name} (${b.levels?b.levels+' levels':'given by hand'})`,'Remove',b=>saveB(badges.filter(y=>y.id!==b.id)));
+list('reqs',x.requests,r=>`${r.from}: ₹${r.budget} · ${r.use||'no details'} · Discord: ${r.discord||'not given'}`,'Done',r=>call('/api/admin/request',{key:r.key},token))}
+$('add').onclick=()=>run(async()=>{if(!$('bn').value.trim())return;await saveB([...badges,{id:'b'+Date.now(),icon:$('bi').value||'⭐',name:$('bn').value.trim(),levels:$('bv').value}]);$('bi').value=$('bn').value=$('bv').value='';await load()});
 $('in').onclick=()=>run(async()=>{token=(await call('/api/login',{name:'admin',password:$('pw').value})).token;$('pw').value='';$('login').hidden=true;$('panel').hidden=false;$('msg').textContent='';await load()});
 $('save').onclick=()=>run(async()=>{await call('/api/admin/settings',{announcement:$('ann').value,chat:$('chat').checked,signups:$('signups').checked},token);$('msg').textContent='Saved. It can take a minute to show.'});
 </script>
